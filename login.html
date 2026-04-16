@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | Dania Market</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+        }
+        .logo {
+            color: #131921;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: block;
+            text-decoration: none;
+        }
+        .logo span { color: #febd69; }
+        h2 { margin-bottom: 20px; color: #333; font-size: 20px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box; /* لضمان عدم خروج الإدخال عن الحواف */
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #febd69;
+            border: 1px solid #f2a222;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button:hover { background-color: #f2a222; }
+        .footer-links { margin-top: 20px; font-size: 13px; }
+        .footer-links a { color: #0066c0; text-decoration: none; }
+        .back-home { margin-top: 15px; display: block; font-size: 14px; color: #555; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <a href="index.html" class="logo">Dania <span>Market</span></a>
+        <h2>تسجيل الدخول</h2>
+        
+        <form onsubmit="event.preventDefault(); alert('تم تسجيل الدخول بنجاح (تجربة)'); window.location.href='index.html';">
+            <input type="email" placeholder="البريد الإلكتروني أو رقم الهاتف" required>
+            <input type="password" placeholder="كلمة المرور" required>
+            <button type="submit">تسجيل الدخول</button>
+        </form>
+
+        <div class="footer-links">
+            <p>ليس لديك حساب؟ <a href="#">إنشاء حساب جديد</a></p>
+        </div>
+        
+        <a href="index.html" class="back-home">← العودة للمتجر</a>
+    </div>
+
+</body>
+</html>

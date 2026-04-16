@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dania Market | المتجر المتكامل</title>
+
+    <meta property="og:title" content="Dania Market | متجركِ العصري الأول">
+    <meta property="og:description" content="تسوقي أحدث الإلكترونيات والأزياء. صمم بواسطة المبرمجة دانية النجار.">
+    <meta property="og:image" content="og-logo.jpg"> ```
+ 
+    <meta property="og:type" content="website">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: #f4f4f4; scroll-behavior: smooth; }
+        
+        /* الهيدر */
+        .header { background: #131921; padding: 10px 20px; display: flex; align-items: center; color: white; justify-content: space-between; position: sticky; top: 0; z-index: 1000; }
+        .logo { color: #febd69; font-size: 24px; font-weight: bold; text-decoration: none; }
+        .search-container { flex: 1; display: flex; margin: 0 20px; }
+        #searchInput { flex: 1; padding: 10px; border: none; border-radius: 0 5px 5px 0; outline: none; }
+        .search-btn { background: #febd69; border: none; padding: 10px 15px; cursor: pointer; border-radius: 5px 0 0 5px; }
+        .nav-tools { display: flex; align-items: center; gap: 20px; }
+        .nav-tools a { color: white; text-decoration: none; font-size: 14px; cursor: pointer; }
+
+        /* شريط التصنيفات */
+        .categories-bar { background: white; padding: 15px; text-align: center; border-bottom: 1px solid #ddd; position: sticky; top: 60px; z-index: 999; }
+        .categories-bar button { margin: 5px; padding: 8px 20px; cursor: pointer; border-radius: 20px; border: 1px solid #ddd; transition: 0.3s; background: #f3f3f3; }
+        .categories-bar button:hover { background: #febd69; border-color: #febd69; transform: translateY(-2px); }
+
+        /* شبكة المنتجات */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; padding: 20px; min-height: 400px; }
+        .card { background: white; padding: 15px; border-radius: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border: 1px solid #ddd; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 5px; }
+        .price { color: #B12704; font-size: 20px; font-weight: bold; margin: 10px 0; }
+        .add-btn { background: #ffd814; border: 1px solid #fcd200; width: 100%; padding: 10px; cursor: pointer; border-radius: 5px; font-weight: bold; transition: 0.2s; }
+        .add-btn:hover { background: #f7ca00; }
+
+        /* السلة الجانبية */
+        #cartSidebar { position: fixed; left: -350px; top: 0; width: 300px; height: 100%; background: white; box-shadow: 2px 0 10px rgba(0,0,0,0.5); z-index: 2000; transition: 0.3s; padding: 20px; }
+        #cartSidebar.open { left: 0; }
+
+        /* الفوتر */
+        .footer { background: #232f3e; color: white; padding: 40px 20px; text-align: center; margin-top: 50px; }
+        
+        /* تحسين للجوال */
+        @media (max-width: 600px) {
+            .header { flex-direction: column; height: auto; padding: 15px; }
+            .search-container { width: 100%; margin: 10px 0; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">Dania Market</a>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="ابحثي عن آيفون، ملابس، أدوات...">
+            <button class="search-btn" onclick="handleSearch()">🔍</button>
+        </div>
+        <div class="nav-tools">
+            <a href="login.html">تسجيل الدخول</a>
+            <a onclick="toggleCart()">🛒 السلة (<span id="cartCount">0</span>)</a>
+        </div>
+    </header>
+
+    <div class="categories-bar">
+        <button onclick="filterByCategory('الكل')">الكل</button>
+        <button onclick="filterByCategory('إلكترونيات')">إلكترونيات</button>
+        <button onclick="filterByCategory('أزياء')">أزياء</button>
+        <button onclick="filterByCategory('منزل')">أدوات منزلية</button>
+    </div>
+
+    <div id="cartSidebar">
+        <button onclick="toggleCart()" style="float:left; cursor:pointer; background:none; border:none; font-size:20px;">✕</button>
+        <h2 style="color:black">سلتك</h2>
+        <div id="cartItems" style="color:black"></div>
+        <hr>
+        <h3 style="color:black">المجموع: $ <span id="totalPrice">0</span></h3>
+        <button onclick="alert('سوف ننتقل للدفع قريباً!')" style="background:#febd69; width:100%; padding:12px; border:none; border-radius:5px; font-weight:bold; cursor:pointer;">إتمام الشراء</button>
+    </div>
+
+    <main class="products-grid" id="mainProducts"></main>
+
+    <footer class="footer">
+        <h2 style="color: #febd69;">Dania Market</h2>
+        <p>مشروع متجر إلكتروني متكامل - 2026</p>
+        <p>صمم بكل إبداع بواسطة المبرمجة: <b>دانية النجار</b></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
